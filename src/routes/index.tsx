@@ -6,7 +6,7 @@ import {
   Code2, Smartphone, Layers, Zap, Shield, Workflow, MessageSquare, LineChart,
   Compass, Search, PenTool, Wrench, TestTube2, CloudUpload, LifeBuoy, Brain,
   Building2, ShoppingCart, Users, Database, ChevronRight, Star, Loader2,
-  Facebook, Instagram, Linkedin, Pinterest
+  Facebook, Instagram, Linkedin, Pin
 } from "lucide-react";
 import { initEmailJS, sendContactEmail, sendLeadEmail } from "../lib/emailjs";
 
@@ -916,7 +916,7 @@ function Contact() {
                     <Linkedin className="h-5 w-5" />
                   </a>
                   <a href="https://www.pinterest.com/vortelixaai/" target="_blank" rel="noopener noreferrer" className="h-11 w-11 rounded-xl glass grid place-items-center hover:bg-white/10 transition">
-                    <Pinterest className="h-5 w-5" />
+                    <Pin className="h-5 w-5" />
                   </a>
                 </div>
               </div>
@@ -996,7 +996,7 @@ function Footer() {
               <Linkedin className="h-4 w-4" />
             </a>
             <a href="https://www.pinterest.com/vortelixaai/" target="_blank" rel="noopener noreferrer" className="h-9 w-9 rounded-lg glass grid place-items-center hover:bg-white/10 transition">
-              <Pinterest className="h-4 w-4" />
+              <Pin className="h-4 w-4" />
             </a>
           </div>
         </div>
