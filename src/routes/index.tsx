@@ -5,7 +5,8 @@ import {
   Bot, Cpu, Sparkles, Rocket, Phone, Mail, ArrowRight, Check, Menu, X,
   Code2, Smartphone, Layers, Zap, Shield, Workflow, MessageSquare, LineChart,
   Compass, Search, PenTool, Wrench, TestTube2, CloudUpload, LifeBuoy, Brain,
-  Building2, ShoppingCart, Users, Database, ChevronRight, Star, Loader2
+  Building2, ShoppingCart, Users, Database, ChevronRight, Star, Loader2,
+  Facebook, Instagram, Linkedin, Pinterest
 } from "lucide-react";
 import { initEmailJS, sendContactEmail, sendLeadEmail } from "../lib/emailjs";
 
@@ -902,6 +903,23 @@ function Contact() {
                   <div className="font-semibold">Within 1 business day</div>
                 </div>
               </div>
+              <div className="mt-6">
+                <div className="text-xs text-white/60 uppercase tracking-widest mb-3">Follow Us</div>
+                <div className="flex gap-3">
+                  <a href="https://www.facebook.com/vortelixaai/" target="_blank" rel="noopener noreferrer" className="h-11 w-11 rounded-xl glass grid place-items-center hover:bg-white/10 transition">
+                    <Facebook className="h-5 w-5" />
+                  </a>
+                  <a href="https://www.instagram.com/vortelixaai/" target="_blank" rel="noopener noreferrer" className="h-11 w-11 rounded-xl glass grid place-items-center hover:bg-white/10 transition">
+                    <Instagram className="h-5 w-5" />
+                  </a>
+                  <a href="https://www.linkedin.com/company/135245977/" target="_blank" rel="noopener noreferrer" className="h-11 w-11 rounded-xl glass grid place-items-center hover:bg-white/10 transition">
+                    <Linkedin className="h-5 w-5" />
+                  </a>
+                  <a href="https://www.pinterest.com/vortelixaai/" target="_blank" rel="noopener noreferrer" className="h-11 w-11 rounded-xl glass grid place-items-center hover:bg-white/10 transition">
+                    <Pinterest className="h-5 w-5" />
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </Reveal>
@@ -967,6 +985,20 @@ function Footer() {
             <div className="text-sm font-semibold text-gradient">Vortelixa Ai</div>
           </div>
           <p className="mt-4 text-sm text-white/60 max-w-xs">Intelligent AI solutions, automation, and custom software for ambitious businesses.</p>
+          <div className="mt-4 flex gap-3">
+            <a href="https://www.facebook.com/vortelixaai/" target="_blank" rel="noopener noreferrer" className="h-9 w-9 rounded-lg glass grid place-items-center hover:bg-white/10 transition">
+              <Facebook className="h-4 w-4" />
+            </a>
+            <a href="https://www.instagram.com/vortelixaai/" target="_blank" rel="noopener noreferrer" className="h-9 w-9 rounded-lg glass grid place-items-center hover:bg-white/10 transition">
+              <Instagram className="h-4 w-4" />
+            </a>
+            <a href="https://www.linkedin.com/company/135245977/" target="_blank" rel="noopener noreferrer" className="h-9 w-9 rounded-lg glass grid place-items-center hover:bg-white/10 transition">
+              <Linkedin className="h-4 w-4" />
+            </a>
+            <a href="https://www.pinterest.com/vortelixaai/" target="_blank" rel="noopener noreferrer" className="h-9 w-9 rounded-lg glass grid place-items-center hover:bg-white/10 transition">
+              <Pinterest className="h-4 w-4" />
+            </a>
+          </div>
         </div>
         <div>
           <div className="text-xs uppercase tracking-widest text-white/50">Services</div>
