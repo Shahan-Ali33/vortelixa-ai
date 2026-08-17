@@ -42,8 +42,8 @@ function NeuralBg() {
     <svg className="absolute inset-0 h-full w-full opacity-60" viewBox="0 0 100 100" preserveAspectRatio="none">
       <defs>
         <linearGradient id="ln" x1="0" x2="1">
-          <stop offset="0" stopColor="#00D9FF" stopOpacity="0.7" />
-          <stop offset="1" stopColor="#8B5CF6" stopOpacity="0.7" />
+          <stop offset="0" stopColor="#4F7FFF" stopOpacity="0.7" />
+          <stop offset="1" stopColor="#2952CC" stopOpacity="0.7" />
         </linearGradient>
       </defs>
       {links.map(([a, b], i) => (
@@ -55,7 +55,7 @@ function NeuralBg() {
         />
       ))}
       {nodes.map((n, i) => (
-        <circle key={i} cx={n.x} cy={n.y} r={n.r * 0.25} fill="#00FFFF">
+        <circle key={i} cx={n.x} cy={n.y} r={n.r * 0.25} fill="#7FA8FF">
           <animate attributeName="opacity" values="0.3;1;0.3" dur={`${3 + (i % 4)}s`} begin={`${n.d}s`} repeatCount="indefinite" />
         </circle>
       ))}
@@ -73,7 +73,7 @@ function DataStreams() {
           className="absolute top-0 h-40 w-px"
           style={{
             left: `${(i / cols) * 100}%`,
-            background: "linear-gradient(180deg, transparent, #00D9FF, transparent)",
+            background: "linear-gradient(180deg, transparent, #4F7FFF, transparent)",
             animation: `stream ${5 + (i % 5)}s linear ${i * 0.4}s infinite`,
           }}
         />
@@ -165,7 +165,7 @@ function Nav() {
             <a href="#lead" className="text-sm px-4 py-2 rounded-lg glass hover:bg-white/10 transition">
               Start Project
             </a>
-            <a href="#contact" className="text-sm px-4 py-2 rounded-lg bg-gradient-to-r from-[#00D9FF] to-[#8B5CF6] text-black font-semibold hover:opacity-90 transition">
+            <a href="#contact" className="text-sm px-4 py-2 rounded-lg bg-gradient-to-r from-[#4F7FFF] to-[#2952CC] text-white font-semibold hover:opacity-90 transition">
               Book Call
             </a>
           </div>
@@ -182,7 +182,7 @@ function Nav() {
               {NAV.map(n => (
                 <a key={n.href} href={n.href} onClick={() => setOpen(false)} className="py-2 text-white/80">{n.label}</a>
               ))}
-              <a href="#contact" onClick={() => setOpen(false)} className="mt-1 px-4 py-2 rounded-lg bg-gradient-to-r from-[#00D9FF] to-[#8B5CF6] text-black font-semibold text-center">Book Call</a>
+              <a href="#contact" onClick={() => setOpen(false)} className="mt-1 px-4 py-2 rounded-lg bg-gradient-to-r from-[#4F7FFF] to-[#2952CC] text-white font-semibold text-center">Book Call</a>
             </motion.div>
           )}
         </AnimatePresence>
@@ -200,13 +200,13 @@ function Hero() {
       <NeuralBg />
       <DataStreams />
       {/* floating orbs */}
-      <div className="absolute -top-20 -left-20 h-72 w-72 rounded-full bg-[#00D9FF]/30 blur-3xl" style={{ animation: "float-slow 8s ease-in-out infinite" }} />
-      <div className="absolute top-1/3 -right-24 h-96 w-96 rounded-full bg-[#8B5CF6]/30 blur-3xl" style={{ animation: "float-slow 10s ease-in-out infinite" }} />
+      <div className="absolute -top-20 -left-20 h-72 w-72 rounded-full bg-[#4F7FFF]/30 blur-3xl" style={{ animation: "float-slow 8s ease-in-out infinite" }} />
+      <div className="absolute top-1/3 -right-24 h-96 w-96 rounded-full bg-[#2952CC]/30 blur-3xl" style={{ animation: "float-slow 10s ease-in-out infinite" }} />
 
       <div className="relative mx-auto max-w-7xl px-6">
         <Reveal>
           <div className="inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-xs text-white/80">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#00FFFF]" style={{ animation: "pulse-glow 2s infinite" }} />
+            <span className="h-1.5 w-1.5 rounded-full bg-[#7FA8FF]" style={{ animation: "pulse-glow 2s infinite" }} />
             Next Gen AI & Software Studio
           </div>
         </Reveal>
@@ -226,7 +226,7 @@ function Hero() {
 
         <Reveal delay={0.3}>
           <div className="mt-10 flex flex-wrap gap-3">
-            <a href="#lead" className="group inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#00D9FF] to-[#8B5CF6] text-black font-semibold glow-blue hover:scale-[1.02] transition">
+            <a href="#lead" className="group inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#4F7FFF] to-[#2952CC] text-white font-semibold glow-blue hover:scale-[1.02] transition">
               Start Your Project <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition" />
             </a>
             <a href="#contact" className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl glass text-white hover:bg-white/10 transition">
@@ -272,7 +272,7 @@ function Marquee() {
       <div className="flex gap-12 whitespace-nowrap" style={{ animation: "marquee 30s linear infinite", width: "max-content" }}>
         {doubled.map((t, i) => (
           <span key={i} className="text-xl md:text-2xl font-display text-white/30 flex items-center gap-12">
-            {t} <span className="text-[#00D9FF]">◆</span>
+            {t} <span className="text-[#4F7FFF]">◆</span>
           </span>
         ))}
       </div>
@@ -293,7 +293,7 @@ function About() {
       <div className="mx-auto max-w-7xl px-6 grid lg:grid-cols-2 gap-16 items-center">
         <Reveal>
           <div>
-            <div className="text-xs tracking-[0.3em] text-[#00D9FF] uppercase">About Vortelixa</div>
+            <div className="text-xs tracking-[0.3em] text-[#4F7FFF] uppercase">About Vortelixa</div>
             <h2 className="mt-4 text-4xl sm:text-5xl font-semibold leading-tight">
               We transform businesses through <span className="text-gradient">AI, automation & modern engineering</span>.
             </h2>
@@ -303,8 +303,8 @@ function About() {
             <div className="mt-8 grid sm:grid-cols-2 gap-4">
               {pillars.map((p, i) => (
                 <div key={i} className="glass rounded-2xl p-5">
-                  <div className="h-9 w-9 rounded-lg bg-gradient-to-br from-[#00D9FF]/30 to-[#8B5CF6]/30 grid place-items-center">
-                    <p.icon className="h-4 w-4 text-[#00FFFF]" />
+                  <div className="h-9 w-9 rounded-lg bg-gradient-to-br from-[#4F7FFF]/30 to-[#2952CC]/30 grid place-items-center">
+                    <p.icon className="h-4 w-4 text-[#7FA8FF]" />
                   </div>
                   <div className="mt-3 font-semibold">{p.t}</div>
                   <div className="mt-1 text-sm text-white/60">{p.d}</div>
@@ -319,8 +319,8 @@ function About() {
               <div className="absolute inset-0 grid-bg opacity-60" />
               <NeuralBg />
             </div>
-            <div className="absolute inset-6 rounded-3xl border border-[#00D9FF]/30" style={{ animation: "spin-slow 40s linear infinite" }} />
-            <div className="absolute inset-14 rounded-3xl border border-[#8B5CF6]/30" style={{ animation: "spin-slow 25s linear infinite reverse" }} />
+            <div className="absolute inset-6 rounded-3xl border border-[#4F7FFF]/30" style={{ animation: "spin-slow 40s linear infinite" }} />
+            <div className="absolute inset-14 rounded-3xl border border-[#2952CC]/30" style={{ animation: "spin-slow 25s linear infinite reverse" }} />
             <div className="absolute inset-0 grid place-items-center">
               <div className="glass rounded-2xl px-6 py-4 text-center glow-purple">
                 <div className="text-xs text-white/60 tracking-widest">CORE ENGINE</div>
@@ -365,7 +365,7 @@ function Services() {
       <div className="mx-auto max-w-7xl px-6">
         <Reveal>
           <div className="max-w-3xl">
-            <div className="text-xs tracking-[0.3em] text-[#00D9FF] uppercase">What We Do</div>
+            <div className="text-xs tracking-[0.3em] text-[#4F7FFF] uppercase">What We Do</div>
             <h2 className="mt-4 text-4xl sm:text-5xl font-semibold leading-tight">
               Services engineered for <span className="text-gradient">the AI era</span>.
             </h2>
@@ -374,19 +374,19 @@ function Services() {
         <div className="mt-14 grid md:grid-cols-2 gap-6">
           {SERVICES.map((s, i) => (
             <Reveal key={s.title} delay={i * 0.05}>
-              <div className="group relative rounded-3xl glass p-8 h-full overflow-hidden hover:border-[#00D9FF]/40 transition">
-                <div className="absolute -top-24 -right-24 h-48 w-48 rounded-full bg-[#00D9FF]/10 blur-3xl group-hover:bg-[#00D9FF]/25 transition" />
-                <div className="absolute -bottom-24 -left-24 h-48 w-48 rounded-full bg-[#8B5CF6]/10 blur-3xl group-hover:bg-[#8B5CF6]/25 transition" />
+              <div className="group relative rounded-3xl glass p-8 h-full overflow-hidden hover:border-[#4F7FFF]/40 transition">
+                <div className="absolute -top-24 -right-24 h-48 w-48 rounded-full bg-[#4F7FFF]/10 blur-3xl group-hover:bg-[#4F7FFF]/25 transition" />
+                <div className="absolute -bottom-24 -left-24 h-48 w-48 rounded-full bg-[#2952CC]/10 blur-3xl group-hover:bg-[#2952CC]/25 transition" />
                 <div className="relative">
-                  <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-[#00D9FF] to-[#8B5CF6] grid place-items-center">
-                    <s.icon className="h-6 w-6 text-black" />
+                  <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-[#4F7FFF] to-[#2952CC] grid place-items-center">
+                    <s.icon className="h-6 w-6 text-white" />
                   </div>
                   <h3 className="mt-5 text-2xl font-semibold">{s.title}</h3>
                   <p className="mt-2 text-white/70">{s.d}</p>
                   <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-2">
                     {s.items.map(it => (
                       <li key={it} className="flex items-center gap-2 text-sm text-white/80">
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#00FFFF]" /> {it}
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#7FA8FF]" /> {it}
                       </li>
                     ))}
                   </ul>
@@ -431,7 +431,7 @@ function Pricing() {
       <div className="mx-auto max-w-7xl px-6 relative">
         <Reveal>
           <div className="text-center max-w-3xl mx-auto">
-            <div className="text-xs tracking-[0.3em] text-[#00D9FF] uppercase">Pricing</div>
+            <div className="text-xs tracking-[0.3em] text-[#4F7FFF] uppercase">Pricing</div>
             <h2 className="mt-4 text-4xl sm:text-5xl font-semibold">Transparent, scalable pricing</h2>
             <p className="mt-4 text-white/70">Simple starting points. Every engagement is tailored to your goals.</p>
           </div>
@@ -443,7 +443,7 @@ function Pricing() {
               <button
                 key={c}
                 onClick={() => setCat(c)}
-                className={`px-5 py-2 rounded-full text-sm transition ${cat === c ? "bg-gradient-to-r from-[#00D9FF] to-[#8B5CF6] text-black font-semibold" : "text-white/70 hover:text-white"}`}
+                className={`px-5 py-2 rounded-full text-sm transition ${cat === c ? "bg-gradient-to-r from-[#4F7FFF] to-[#2952CC] text-white font-semibold" : "text-white/70 hover:text-white"}`}
               >
                 {c}
               </button>
@@ -460,10 +460,10 @@ function Pricing() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -20 }}
                 transition={{ delay: i * 0.08, duration: 0.5 }}
-                className={`relative rounded-3xl p-8 ${p.popular ? "bg-gradient-to-b from-[#00D9FF]/15 to-[#8B5CF6]/10 border border-[#00D9FF]/40 glow-blue" : "glass"}`}
+                className={`relative rounded-3xl p-8 ${p.popular ? "bg-gradient-to-b from-[#4F7FFF]/15 to-[#2952CC]/10 border border-[#4F7FFF]/40 glow-blue" : "glass"}`}
               >
                 {p.popular && (
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full text-[10px] tracking-widest bg-gradient-to-r from-[#00D9FF] to-[#8B5CF6] text-black font-bold">
+                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full text-[10px] tracking-widest bg-gradient-to-r from-[#4F7FFF] to-[#2952CC] text-white font-bold">
                     MOST POPULAR
                   </div>
                 )}
@@ -475,11 +475,11 @@ function Pricing() {
                 <ul className="mt-6 space-y-3">
                   {p.feats.map(f => (
                     <li key={f} className="flex items-start gap-2 text-sm">
-                      <Check className="h-4 w-4 mt-0.5 text-[#00FFFF]" /> <span className="text-white/85">{f}</span>
+                      <Check className="h-4 w-4 mt-0.5 text-[#7FA8FF]" /> <span className="text-white/85">{f}</span>
                     </li>
                   ))}
                 </ul>
-                <a href="#lead" className={`mt-8 inline-flex w-full justify-center items-center gap-2 py-3 rounded-xl transition ${p.popular ? "bg-gradient-to-r from-[#00D9FF] to-[#8B5CF6] text-black font-semibold" : "glass hover:bg-white/10"}`}>
+                <a href="#lead" className={`mt-8 inline-flex w-full justify-center items-center gap-2 py-3 rounded-xl transition ${p.popular ? "bg-gradient-to-r from-[#4F7FFF] to-[#2952CC] text-white font-semibold" : "glass hover:bg-white/10"}`}>
                   Get Started <ArrowRight className="h-4 w-4" />
                 </a>
               </motion.div>
@@ -512,13 +512,13 @@ function Portfolio() {
         <Reveal>
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
             <div>
-              <div className="text-xs tracking-[0.3em] text-[#00D9FF] uppercase">Portfolio</div>
+              <div className="text-xs tracking-[0.3em] text-[#4F7FFF] uppercase">Portfolio</div>
               <h2 className="mt-4 text-4xl sm:text-5xl font-semibold">Recent work, real results</h2>
             </div>
             <div className="flex flex-wrap gap-2">
               {cats.map(c => (
                 <button key={c} onClick={() => setActive(c)}
-                  className={`px-4 py-2 rounded-full text-sm transition ${active === c ? "bg-white text-black" : "glass hover:bg-white/10 text-white/70"}`}>
+                  className={`px-4 py-2 rounded-full text-sm transition ${active === c ? "bg-white text-[#03082B]" : "glass hover:bg-white/10 text-white/70"}`}>
                   {c}
                 </button>
               ))}
@@ -534,19 +534,19 @@ function Portfolio() {
                 layout
                 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                 transition={{ delay: i * 0.05 }}
-                className="group relative rounded-3xl glass overflow-hidden hover:border-[#8B5CF6]/40 transition"
+                className="group relative rounded-3xl glass overflow-hidden hover:border-[#2952CC]/40 transition"
               >
                 <div className="relative aspect-[4/3] overflow-hidden">
-                  <div className="absolute inset-0 bg-gradient-to-br from-[#00D9FF]/25 via-transparent to-[#8B5CF6]/25" />
+                  <div className="absolute inset-0 bg-gradient-to-br from-[#4F7FFF]/25 via-transparent to-[#2952CC]/25" />
                   <div className="absolute inset-0 grid-bg opacity-60" />
                   <div className="absolute inset-0 grid place-items-center">
                     <div className="h-20 w-20 rounded-2xl glass grid place-items-center glow-blue group-hover:scale-110 transition">
-                      <p.icon className="h-8 w-8 text-[#00FFFF]" />
+                      <p.icon className="h-8 w-8 text-[#7FA8FF]" />
                     </div>
                   </div>
                 </div>
                 <div className="p-6">
-                  <div className="text-[10px] tracking-widest text-[#00D9FF] uppercase">{p.cat}</div>
+                  <div className="text-[10px] tracking-widest text-[#4F7FFF] uppercase">{p.cat}</div>
                   <div className="mt-2 text-lg font-semibold">{p.t}</div>
                   <div className="mt-1 text-sm text-white/60">{p.d}</div>
                 </div>
@@ -573,17 +573,17 @@ function Process() {
       <div className="mx-auto max-w-7xl px-6">
         <Reveal>
           <div className="max-w-3xl">
-            <div className="text-xs tracking-[0.3em] text-[#00D9FF] uppercase">Process</div>
+            <div className="text-xs tracking-[0.3em] text-[#4F7FFF] uppercase">Process</div>
             <h2 className="mt-4 text-4xl sm:text-5xl font-semibold">A proven 9-step delivery framework</h2>
           </div>
         </Reveal>
         <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {PROCESS.map((p, i) => (
             <Reveal key={p.t} delay={i * 0.04}>
-              <div className="glass rounded-2xl p-6 relative overflow-hidden group hover:border-[#00D9FF]/40 transition">
-                <div className="absolute top-4 right-5 text-6xl font-semibold text-white/5 group-hover:text-[#00D9FF]/20 transition">{String(i + 1).padStart(2, "0")}</div>
-                <div className="h-11 w-11 rounded-xl bg-gradient-to-br from-[#00D9FF]/30 to-[#8B5CF6]/30 grid place-items-center">
-                  <p.icon className="h-5 w-5 text-[#00FFFF]" />
+              <div className="glass rounded-2xl p-6 relative overflow-hidden group hover:border-[#4F7FFF]/40 transition">
+                <div className="absolute top-4 right-5 text-6xl font-semibold text-white/5 group-hover:text-[#4F7FFF]/20 transition">{String(i + 1).padStart(2, "0")}</div>
+                <div className="h-11 w-11 rounded-xl bg-gradient-to-br from-[#4F7FFF]/30 to-[#2952CC]/30 grid place-items-center">
+                  <p.icon className="h-5 w-5 text-[#7FA8FF]" />
                 </div>
                 <div className="mt-4 text-lg font-semibold">{p.t}</div>
               </div>
@@ -612,23 +612,23 @@ function Testimonials() {
       <div className="mx-auto max-w-7xl px-6">
         <Reveal>
           <div className="text-center max-w-3xl mx-auto">
-            <div className="text-xs tracking-[0.3em] text-[#00D9FF] uppercase">Testimonials</div>
+            <div className="text-xs tracking-[0.3em] text-[#4F7FFF] uppercase">Testimonials</div>
             <h2 className="mt-4 text-4xl sm:text-5xl font-semibold">Loved by ambitious teams</h2>
           </div>
         </Reveal>
       </div>
       <div className="mt-14 relative">
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-[#050505] to-transparent z-10" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-[#050505] to-transparent z-10" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-[#03082B] to-transparent z-10" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-[#03082B] to-transparent z-10" />
         <div className="flex gap-6" style={{ animation: "marquee 45s linear infinite", width: "max-content" }}>
           {doubled.map((t, i) => (
             <div key={i} className="w-[360px] shrink-0 rounded-3xl glass p-6">
-              <div className="flex gap-0.5 text-[#00FFFF]">
+              <div className="flex gap-0.5 text-[#7FA8FF]">
                 {Array.from({ length: 5 }).map((_, k) => <Star key={k} className="h-4 w-4 fill-current" />)}
               </div>
               <p className="mt-4 text-white/85 leading-relaxed">"{t.q}"</p>
               <div className="mt-5 flex items-center gap-3">
-                <div className="h-10 w-10 rounded-full bg-gradient-to-br from-[#00D9FF] to-[#8B5CF6]" />
+                <div className="h-10 w-10 rounded-full bg-gradient-to-br from-[#4F7FFF] to-[#2952CC]" />
                 <div>
                   <div className="text-sm font-semibold">{t.n}</div>
                   <div className="text-xs text-white/60">{t.r}</div>
@@ -689,7 +689,7 @@ function LeadForm() {
       <div className="mx-auto max-w-5xl px-6">
         <Reveal>
           <div className="text-center max-w-2xl mx-auto">
-            <div className="text-xs tracking-[0.3em] text-[#00D9FF] uppercase">Start Your Project</div>
+            <div className="text-xs tracking-[0.3em] text-[#4F7FFF] uppercase">Start Your Project</div>
             <h2 className="mt-4 text-4xl sm:text-5xl font-semibold">Tell us about your vision</h2>
             <p className="mt-4 text-white/70">Four quick steps. We'll respond within one business day.</p>
           </div>
@@ -702,14 +702,14 @@ function LeadForm() {
               {steps.map((s, i) => (
                 <div key={s} className="flex-1">
                   <div className="flex items-center gap-2">
-                    <div className={`h-8 w-8 rounded-full grid place-items-center text-xs font-semibold ${i <= step ? "bg-gradient-to-br from-[#00D9FF] to-[#8B5CF6] text-black" : "bg-white/5 text-white/50"}`}>
+                    <div className={`h-8 w-8 rounded-full grid place-items-center text-xs font-semibold ${i <= step ? "bg-gradient-to-br from-[#4F7FFF] to-[#2952CC] text-white" : "bg-white/5 text-white/50"}`}>
                       {i + 1}
                     </div>
                     <div className={`hidden sm:block text-xs ${i <= step ? "text-white" : "text-white/40"}`}>{s}</div>
                   </div>
                   {i < steps.length - 1 && (
                     <div className="h-0.5 mt-3 bg-white/5 relative overflow-hidden rounded-full">
-                      <div className={`absolute inset-y-0 left-0 bg-gradient-to-r from-[#00D9FF] to-[#8B5CF6] transition-all`} style={{ width: i < step ? "100%" : "0%" }} />
+                      <div className={`absolute inset-y-0 left-0 bg-gradient-to-r from-[#4F7FFF] to-[#2952CC] transition-all`} style={{ width: i < step ? "100%" : "0%" }} />
                     </div>
                   )}
                 </div>
@@ -720,8 +720,8 @@ function LeadForm() {
               <AnimatePresence mode="wait">
                 {status === 'success' ? (
                   <motion.div key="success" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="text-center py-16">
-                    <div className="mx-auto h-20 w-20 rounded-full bg-gradient-to-br from-[#00D9FF] to-[#8B5CF6] grid place-items-center glow-blue">
-                      <Check className="h-10 w-10 text-black" />
+                    <div className="mx-auto h-20 w-20 rounded-full bg-gradient-to-br from-[#4F7FFF] to-[#2952CC] grid place-items-center glow-blue">
+                      <Check className="h-10 w-10 text-white" />
                     </div>
                     <h3 className="mt-6 text-2xl font-semibold">Request received</h3>
                     <p className="mt-2 text-white/70">Our team will reach out within one business day.</p>
@@ -746,7 +746,7 @@ function LeadForm() {
                       <div className="grid sm:grid-cols-2 gap-3">
                         {Object.keys(PACKAGE_MAP).map(s => (
                           <button key={s} onClick={() => { update("service", s); update("pkg", ""); }}
-                            className={`text-left rounded-2xl p-5 border transition ${data.service === s ? "border-[#00D9FF] bg-[#00D9FF]/10" : "border-white/10 hover:border-white/30"}`}>
+                            className={`text-left rounded-2xl p-5 border transition ${data.service === s ? "border-[#4F7FFF] bg-[#4F7FFF]/10" : "border-white/10 hover:border-white/30"}`}>
                             <div className="font-semibold">{s}</div>
                             <div className="text-xs text-white/60 mt-1">Tailored engagement</div>
                           </button>
@@ -757,7 +757,7 @@ function LeadForm() {
                       <div className="grid sm:grid-cols-3 gap-3">
                         {pkgs.map(p => (
                           <button key={p.name} onClick={() => update("pkg", p.name)}
-                            className={`rounded-2xl p-5 border transition text-left ${data.pkg === p.name ? "border-[#8B5CF6] bg-[#8B5CF6]/10" : "border-white/10 hover:border-white/30"}`}>
+                            className={`rounded-2xl p-5 border transition text-left ${data.pkg === p.name ? "border-[#4F7FFF] bg-[#4F7FFF]/10" : "border-white/10 hover:border-white/30"}`}>
                             <div className="text-sm text-white/60">{p.name}</div>
                             <div className="mt-2 text-2xl font-semibold text-gradient">{p.price ? `$${p.price}` : "Custom"}</div>
                           </button>
@@ -784,12 +784,12 @@ function LeadForm() {
                   className="px-5 py-2.5 rounded-xl glass disabled:opacity-30 hover:bg-white/10 transition">Back</button>
                 {step < steps.length - 1 ? (
                   <button onClick={() => canNext() && setStep(s => s + 1)} disabled={!canNext() || status === 'loading'}
-                    className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#00D9FF] to-[#8B5CF6] text-black font-semibold disabled:opacity-40 flex items-center gap-2">
+                    className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#4F7FFF] to-[#2952CC] text-white font-semibold disabled:opacity-40 flex items-center gap-2">
                     Continue <ArrowRight className="h-4 w-4" />
                   </button>
                 ) : (
                   <button onClick={submit} disabled={status === 'loading'}
-                    className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#00D9FF] to-[#8B5CF6] text-black font-semibold flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
+                    className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#4F7FFF] to-[#2952CC] text-white font-semibold flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
                     {status === 'loading' ? (
                       <>
                         <Loader2 className="h-4 w-4 animate-spin" /> Submitting...
@@ -818,10 +818,10 @@ function Field({ label, val, onChange, type = "text", textarea = false, classNam
       <span className="text-xs uppercase tracking-widest text-white/60">{label}</span>
       {textarea ? (
         <textarea value={val} onChange={e => onChange(e.target.value)} rows={3}
-          className="mt-2 w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-white placeholder-white/30 focus:border-[#00D9FF] focus:outline-none focus:ring-2 focus:ring-[#00D9FF]/30 transition" />
+          className="mt-2 w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-white placeholder-white/30 focus:border-[#4F7FFF] focus:outline-none focus:ring-2 focus:ring-[#4F7FFF]/30 transition" />
       ) : (
         <input type={type} value={val} onChange={e => onChange(e.target.value)}
-          className="mt-2 w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-white placeholder-white/30 focus:border-[#00D9FF] focus:outline-none focus:ring-2 focus:ring-[#00D9FF]/30 transition" />
+          className="mt-2 w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-white placeholder-white/30 focus:border-[#4F7FFF] focus:outline-none focus:ring-2 focus:ring-[#4F7FFF]/30 transition" />
       )}
     </label>
   );
@@ -877,7 +877,7 @@ function Contact() {
       <div className="mx-auto max-w-7xl px-6 grid lg:grid-cols-2 gap-12 items-center relative">
         <Reveal>
           <div>
-            <div className="text-xs tracking-[0.3em] text-[#00D9FF] uppercase">Contact</div>
+            <div className="text-xs tracking-[0.3em] text-[#4F7FFF] uppercase">Contact</div>
             <h2 className="mt-4 text-4xl sm:text-5xl font-semibold leading-tight">
               Let's turn your ideas <span className="text-gradient">into reality</span>.
             </h2>
@@ -886,8 +886,8 @@ function Contact() {
             </p>
             <div className="mt-8 space-y-3">
               <a href="mailto:vortelixaai@gmail.com" className="flex items-center gap-3 glass rounded-2xl px-5 py-4 hover:bg-white/10 transition">
-                <div className="h-10 w-10 rounded-lg bg-gradient-to-br from-[#00D9FF] to-[#8B5CF6] grid place-items-center">
-                  <Mail className="h-5 w-5 text-black" />
+                <div className="h-10 w-10 rounded-lg bg-gradient-to-br from-[#4F7FFF] to-[#2952CC] grid place-items-center">
+                  <Mail className="h-5 w-5 text-white" />
                 </div>
                 <div>
                   <div className="text-xs text-white/60 uppercase tracking-widest">Email</div>
@@ -895,8 +895,8 @@ function Contact() {
                 </div>
               </a>
               <div className="flex items-center gap-3 glass rounded-2xl px-5 py-4">
-                <div className="h-10 w-10 rounded-lg bg-gradient-to-br from-[#8B5CF6] to-[#00D9FF] grid place-items-center">
-                  <Zap className="h-5 w-5 text-black" />
+                <div className="h-10 w-10 rounded-lg bg-gradient-to-br from-[#2952CC] to-[#4F7FFF] grid place-items-center">
+                  <Zap className="h-5 w-5 text-white" />
                 </div>
                 <div>
                   <div className="text-xs text-white/60 uppercase tracking-widest">Response Time</div>
@@ -932,8 +932,8 @@ function Contact() {
             <AnimatePresence mode="wait">
               {status === 'success' ? (
                 <motion.div key="success" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="text-center py-10">
-                  <div className="mx-auto h-16 w-16 rounded-full bg-gradient-to-br from-[#00D9FF] to-[#8B5CF6] grid place-items-center">
-                    <Check className="h-8 w-8 text-black" />
+                  <div className="mx-auto h-16 w-16 rounded-full bg-gradient-to-br from-[#4F7FFF] to-[#2952CC] grid place-items-center">
+                    <Check className="h-8 w-8 text-white" />
                   </div>
                   <h3 className="mt-5 text-xl font-semibold">Message sent</h3>
                   <p className="mt-1 text-white/70 text-sm">We'll get back to you shortly.</p>
@@ -952,7 +952,7 @@ function Contact() {
                   <button 
                     type="submit" 
                     disabled={status === 'loading'}
-                    className="mt-2 inline-flex justify-center items-center gap-2 py-3.5 rounded-xl bg-gradient-to-r from-[#00D9FF] to-[#8B5CF6] text-black font-semibold hover:opacity-90 transition disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="mt-2 inline-flex justify-center items-center gap-2 py-3.5 rounded-xl bg-gradient-to-r from-[#4F7FFF] to-[#2952CC] text-white font-semibold hover:opacity-90 transition disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {status === 'loading' ? (
                       <>
@@ -978,7 +978,7 @@ function Contact() {
 
 function Footer() {
   return (
-    <footer className="relative border-t border-white/5 bg-black/60">
+    <footer className="relative border-t border-white/5 bg-[#020619]/80">
       <div className="mx-auto max-w-7xl px-6 py-14 grid md:grid-cols-4 gap-10">
         <div>
           <div className="flex items-center gap-2.5">
@@ -1036,7 +1036,7 @@ function ScrollProgress() {
   const { scrollYProgress } = useScroll();
   const w = useSpring(scrollYProgress, { stiffness: 120, damping: 20 });
   return (
-    <motion.div style={{ scaleX: w, transformOrigin: "0 50%" }} className="fixed top-0 inset-x-0 z-[60] h-0.5 bg-gradient-to-r from-[#00D9FF] via-[#00FFFF] to-[#8B5CF6]" />
+    <motion.div style={{ scaleX: w, transformOrigin: "0 50%" }} className="fixed top-0 inset-x-0 z-[60] h-0.5 bg-gradient-to-r from-[#4F7FFF] via-[#7FA8FF] to-[#2952CC]" />
   );
 }
 
@@ -1055,7 +1055,7 @@ function CursorGlow() {
   }, []);
   return (
     <div ref={ref} className="pointer-events-none fixed top-0 left-0 z-0 h-[400px] w-[400px] rounded-full opacity-40 blur-3xl hidden md:block"
-      style={{ background: "radial-gradient(circle, rgba(0,217,255,0.35), transparent 60%)" }} />
+      style={{ background: "radial-gradient(circle, rgba(70,120,255,0.35), transparent 60%)" }} />
   );
 }
 
@@ -1067,7 +1067,7 @@ export function VortelixaLanding() {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-[#050505] text-white">
+    <div className="relative min-h-screen bg-[#03082B] text-white">
       <ScrollProgress />
       <CursorGlow />
       <Nav />
@@ -1085,7 +1085,7 @@ export function VortelixaLanding() {
       </main>
       <Footer />
       {/* Floating action */}
-      <a href="#lead" className="fixed bottom-6 right-6 z-50 md:hidden inline-flex items-center gap-2 px-5 py-3 rounded-full bg-gradient-to-r from-[#00D9FF] to-[#8B5CF6] text-black font-semibold shadow-2xl glow-blue">
+      <a href="#lead" className="fixed bottom-6 right-6 z-50 md:hidden inline-flex items-center gap-2 px-5 py-3 rounded-full bg-gradient-to-r from-[#4F7FFF] to-[#2952CC] text-white font-semibold shadow-2xl glow-blue">
         <Rocket className="h-4 w-4" /> Start
       </a>
     </div>
