@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { motion, useInView, useScroll, useSpring, AnimatePresence } from "framer-motion";
 import {
@@ -6,8 +6,9 @@ import {
   Code2, Smartphone, Layers, Zap, Shield, Workflow, MessageSquare, LineChart,
   Compass, Search, PenTool, Wrench, TestTube2, CloudUpload, LifeBuoy, Brain,
   Building2, ShoppingCart, Users, Database, ChevronRight, Star, Loader2,
-  Facebook, Instagram, Linkedin, Pin
+  Facebook, Instagram, Linkedin, Pin, BookOpen, Calendar, Tag
 } from "lucide-react";
+import { getPublishedPosts, type BlogPost } from "../lib/blog-store";
 import { initEmailJS, sendContactEmail, sendLeadEmail } from "../lib/emailjs";
 
 export const Route = createFileRoute("/")({
@@ -133,6 +134,7 @@ const NAV = [
   { href: "#pricing", label: "Pricing" },
   { href: "#portfolio", label: "Portfolio" },
   { href: "#process", label: "Process" },
+  { href: "#blog", label: "Blog" },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -1013,6 +1015,7 @@ function Footer() {
             <li><a href="#portfolio" className="hover:text-white">Portfolio</a></li>
             <li><a href="#process" className="hover:text-white">Process</a></li>
             <li><a href="#pricing" className="hover:text-white">Pricing</a></li>
+            <li><a href="#blog" className="hover:text-white">Blog</a></li>
           </ul>
         </div>
         <div>
@@ -1059,6 +1062,102 @@ function CursorGlow() {
   );
 }
 
+/* ---------- Blog Section ---------- */
+
+function BlogCard({ post }: { post: BlogPost }) {
+  return (
+    <Link
+      to="/blog/$id"
+      params={{ id: post.id }}
+      className="group block glass rounded-3xl overflow-hidden hover:border-[#4F7FFF]/40 transition"
+    >
+      {/* Cover */}
+      <div className="relative aspect-[16/9] overflow-hidden bg-white/5">
+        {post.coverImage ? (
+          <img
+            src={post.coverImage}
+            alt={post.title}
+            className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+          />
+        ) : (
+          <div className="absolute inset-0 grid-bg opacity-60 flex items-center justify-center">
+            <BookOpen className="h-10 w-10 text-white/10" />
+          </div>
+        )}
+        {post.category && (
+          <span className="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-semibold bg-[#4F7FFF]/80 text-white backdrop-blur-sm">
+            {post.category}
+          </span>
+        )}
+      </div>
+      {/* Body */}
+      <div className="p-6">
+        <div className="flex items-center gap-3 text-xs text-white/40 mb-3">
+          <span className="flex items-center gap-1">
+            <Calendar className="h-3.5 w-3.5" />
+            {new Date(post.createdAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
+          </span>
+          {post.tags.length > 0 && (
+            <span className="flex items-center gap-1">
+              <Tag className="h-3.5 w-3.5" />
+              {post.tags.slice(0, 2).join(", ")}
+            </span>
+          )}
+        </div>
+        <h3 className="text-lg font-semibold text-white leading-snug group-hover:text-[#7FA8FF] transition line-clamp-2">
+          {post.title}
+        </h3>
+        {post.excerpt && (
+          <p className="mt-2 text-sm text-white/55 line-clamp-2">{post.excerpt}</p>
+        )}
+        <div className="mt-4 flex items-center gap-1.5 text-sm text-[#4F7FFF] font-medium">
+          Read more <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition" />
+        </div>
+      </div>
+    </Link>
+  );
+}
+
+function BlogSection() {
+  const [posts, setPosts] = useState<BlogPost[]>([]);
+
+  useEffect(() => {
+    setPosts(getPublishedPosts());
+    const handler = () => setPosts(getPublishedPosts());
+    window.addEventListener("vortelixa_blogs_changed", handler);
+    return () => window.removeEventListener("vortelixa_blogs_changed", handler);
+  }, []);
+
+  if (posts.length === 0) return null;
+
+  return (
+    <Section id="blog">
+      <div className="mx-auto max-w-7xl px-6">
+        <Reveal>
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14">
+            <div>
+              <div className="text-xs tracking-[0.3em] text-[#4F7FFF] uppercase">Blog</div>
+              <h2 className="mt-4 text-4xl sm:text-5xl font-semibold">
+                Insights &amp; updates
+              </h2>
+              <p className="mt-3 text-white/60 max-w-xl">
+                Ideas, guides, and news from the Vortelixa Ai team.
+              </p>
+            </div>
+          </div>
+        </Reveal>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {posts.map((post, i) => (
+            <Reveal key={post.id} delay={i * 0.07}>
+              <BlogCard post={post} />
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </Section>
+  );
+}
+
 /* ---------- Page ---------- */
 
 export function VortelixaLanding() {
@@ -1080,6 +1179,7 @@ export function VortelixaLanding() {
         <Portfolio />
         <Process />
         <Testimonials />
+        <BlogSection />
         <LeadForm />
         <Contact />
       </main>
