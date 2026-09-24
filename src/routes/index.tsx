@@ -1121,11 +1121,32 @@ function BlogCard({ post }: { post: BlogPost }) {
 function BlogSection() {
   const [posts, setPosts] = useState<BlogPost[]>([]);
 
+  const refresh = () => setPosts(getPublishedPosts());
+
   useEffect(() => {
-    setPosts(getPublishedPosts());
-    const handler = () => setPosts(getPublishedPosts());
-    window.addEventListener("vortelixa_blogs_changed", handler);
-    return () => window.removeEventListener("vortelixa_blogs_changed", handler);
+    // Initial load
+    refresh();
+
+    // Same-tab updates (from admin publishing)
+    window.addEventListener("vortelixa_blogs_changed", refresh);
+
+    // Cross-tab updates via the native storage event
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === "vortelixa_blogs") refresh();
+    };
+    window.addEventListener("storage", onStorage);
+
+    // Refresh whenever this tab becomes visible (user switches back from admin tab)
+    const onVisible = () => {
+      if (document.visibilityState === "visible") refresh();
+    };
+    document.addEventListener("visibilitychange", onVisible);
+
+    return () => {
+      window.removeEventListener("vortelixa_blogs_changed", refresh);
+      window.removeEventListener("storage", onStorage);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
   }, []);
 
   if (posts.length === 0) return null;
