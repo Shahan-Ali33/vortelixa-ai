@@ -351,7 +351,9 @@ function LoginScreen({ onLogin }: { onLogin: () => void }) {
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (user === ADMIN_USER && pass === ADMIN_PASS) {
+    const u = user.trim();
+    const p = pass.trim();
+    if (u === ADMIN_USER && p === ADMIN_PASS) {
       sessionStorage.setItem(SESSION_KEY, "true");
       onLogin();
     } else {
@@ -382,6 +384,9 @@ function LoginScreen({ onLogin }: { onLogin: () => void }) {
             <input
               type="text"
               autoComplete="username"
+              autoCapitalize="none"
+              autoCorrect="off"
+              spellCheck={false}
               value={user}
               onChange={(e) => setUser(e.target.value)}
               className="w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-white placeholder-white/30 focus:border-[#4F7FFF] focus:outline-none focus:ring-2 focus:ring-[#4F7FFF]/30 transition"
@@ -393,6 +398,9 @@ function LoginScreen({ onLogin }: { onLogin: () => void }) {
               <input
                 type={showPass ? "text" : "password"}
                 autoComplete="current-password"
+                autoCapitalize="none"
+                autoCorrect="off"
+                spellCheck={false}
                 value={pass}
                 onChange={(e) => setPass(e.target.value)}
                 className="w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 pr-12 text-white placeholder-white/30 focus:border-[#4F7FFF] focus:outline-none focus:ring-2 focus:ring-[#4F7FFF]/30 transition"
