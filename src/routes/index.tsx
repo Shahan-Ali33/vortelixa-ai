@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, useCallback, type ReactNode } from "react";
 import { motion, useInView, useScroll, useSpring, AnimatePresence } from "framer-motion";
 import {
   Bot, Cpu, Sparkles, Rocket, Phone, Mail, ArrowRight, Check, Menu, X,
@@ -1121,33 +1121,17 @@ function BlogCard({ post }: { post: BlogPost }) {
 function BlogSection() {
   const [posts, setPosts] = useState<BlogPost[]>([]);
 
-  const refresh = () => setPosts(getPublishedPosts());
+  const refresh = useCallback(async () => {
+    try { setPosts(await getPublishedPosts()); } catch { /* silent */ }
+  }, []);
 
   useEffect(() => {
-    // Initial load
     refresh();
-
-    // Same-tab updates (from admin publishing)
-    window.addEventListener("vortelixa_blogs_changed", refresh);
-
-    // Cross-tab updates via the native storage event
-    const onStorage = (e: StorageEvent) => {
-      if (e.key === "vortelixa_blogs") refresh();
-    };
-    window.addEventListener("storage", onStorage);
-
-    // Refresh whenever this tab becomes visible (user switches back from admin tab)
-    const onVisible = () => {
-      if (document.visibilityState === "visible") refresh();
-    };
+    // Re-fetch when tab becomes visible (user switches back from admin)
+    const onVisible = () => { if (document.visibilityState === "visible") refresh(); };
     document.addEventListener("visibilitychange", onVisible);
-
-    return () => {
-      window.removeEventListener("vortelixa_blogs_changed", refresh);
-      window.removeEventListener("storage", onStorage);
-      document.removeEventListener("visibilitychange", onVisible);
-    };
-  }, []);
+    return () => document.removeEventListener("visibilitychange", onVisible);
+  }, [refresh]);
 
   if (posts.length === 0) return null;
 

@@ -1,100 +1,126 @@
-// Blog storage utility — persists to localStorage, works on any host.
-// On a real backend you'd swap these functions for API calls.
+// Blog store — backed by Cloud Firestore so blogs persist across all devices/users.
+
+import {
+  collection,
+  doc,
+  getDocs,
+  getDoc,
+  addDoc,
+  updateDoc,
+  deleteDoc,
+  query,
+  where,
+  orderBy,
+  serverTimestamp,
+  Timestamp,
+} from "firebase/firestore";
+import { db } from "./firebase";
 
 export interface BlogPost {
   id: string;
   title: string;
   slug: string;
   excerpt: string;
-  content: string;       // HTML string from the simple rich-text editor
-  coverImage: string;    // URL or base64 data-URL
+  content: string;
+  coverImage: string;
   category: string;
   tags: string[];
   author: string;
   published: boolean;
-  createdAt: string;     // ISO date string
+  createdAt: string;
   updatedAt: string;
 }
 
-const KEY = "vortelixa_blogs";
+const COL = "blogs";
 
-function load(): BlogPost[] {
-  try {
-    const raw = localStorage.getItem(KEY);
-    return raw ? (JSON.parse(raw) as BlogPost[]) : [];
-  } catch {
-    return [];
-  }
+function fromDoc(id: string, data: Record<string, unknown>): BlogPost {
+  const toISO = (v: unknown): string => {
+    if (!v) return new Date().toISOString();
+    if (v instanceof Timestamp) return v.toDate().toISOString();
+    if (typeof v === "string") return v;
+    return new Date().toISOString();
+  };
+  return {
+    id,
+    title: (data.title as string) ?? "",
+    slug: (data.slug as string) ?? "",
+    excerpt: (data.excerpt as string) ?? "",
+    content: (data.content as string) ?? "",
+    coverImage: (data.coverImage as string) ?? "",
+    category: (data.category as string) ?? "",
+    tags: (data.tags as string[]) ?? [],
+    author: (data.author as string) ?? "Vortelixa Ai",
+    published: (data.published as boolean) ?? false,
+    createdAt: toISO(data.createdAt),
+    updatedAt: toISO(data.updatedAt),
+  };
 }
 
-function save(posts: BlogPost[]): void {
-  localStorage.setItem(KEY, JSON.stringify(posts));
-  // Dispatch a custom event so other tabs / components can react
-  window.dispatchEvent(new CustomEvent("vortelixa_blogs_changed"));
-}
-
-export function getAllPosts(): BlogPost[] {
-  return load().sort(
-    (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+export async function getAllPosts(): Promise<BlogPost[]> {
+  const snap = await getDocs(
+    query(collection(db, COL), orderBy("createdAt", "desc"))
   );
+  return snap.docs.map((d) => fromDoc(d.id, d.data() as Record<string, unknown>));
 }
 
-export function getPublishedPosts(): BlogPost[] {
-  return getAllPosts().filter((p) => p.published);
+export async function getPublishedPosts(): Promise<BlogPost[]> {
+  const snap = await getDocs(
+    query(
+      collection(db, COL),
+      where("published", "==", true),
+      orderBy("createdAt", "desc")
+    )
+  );
+  return snap.docs.map((d) => fromDoc(d.id, d.data() as Record<string, unknown>));
 }
 
-export function getPostById(id: string): BlogPost | undefined {
-  return load().find((p) => p.id === id);
+export async function getPostById(id: string): Promise<BlogPost | null> {
+  const snap = await getDoc(doc(db, COL, id));
+  if (!snap.exists()) return null;
+  return fromDoc(snap.id, snap.data() as Record<string, unknown>);
 }
 
-export function getPostBySlug(slug: string): BlogPost | undefined {
-  return load().find((p) => p.slug === slug);
-}
-
-export function createPost(
+export async function createPost(
   data: Omit<BlogPost, "id" | "createdAt" | "updatedAt">
-): BlogPost {
-  const posts = load();
-  const post: BlogPost = {
+): Promise<BlogPost> {
+  const ref = await addDoc(collection(db, COL), {
     ...data,
-    id: crypto.randomUUID(),
+    createdAt: serverTimestamp(),
+    updatedAt: serverTimestamp(),
+  });
+  return {
+    ...data,
+    id: ref.id,
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
   };
-  save([...posts, post]);
-  return post;
 }
 
-export function updatePost(
+export async function updatePost(
   id: string,
   data: Partial<Omit<BlogPost, "id" | "createdAt">>
-): BlogPost | null {
-  const posts = load();
-  const idx = posts.findIndex((p) => p.id === id);
-  if (idx === -1) return null;
-  const updated: BlogPost = {
-    ...posts[idx],
+): Promise<void> {
+  await updateDoc(doc(db, COL, id), {
     ...data,
-    updatedAt: new Date().toISOString(),
-  };
-  posts[idx] = updated;
-  save(posts);
-  return updated;
+    updatedAt: serverTimestamp(),
+  });
 }
 
-export function deletePost(id: string): void {
-  const posts = load().filter((p) => p.id !== id);
-  save(posts);
+export async function deletePost(id: string): Promise<void> {
+  await deleteDoc(doc(db, COL, id));
 }
 
-export function togglePublish(id: string): BlogPost | null {
-  const posts = load();
-  const post = posts.find((p) => p.id === id);
-  if (!post) return null;
-  return updatePost(id, { published: !post.published });
+export async function togglePublish(id: string): Promise<boolean> {
+  const post = await getPostById(id);
+  if (!post) return false;
+  const next = !post.published;
+  await updateDoc(doc(db, COL, id), {
+    published: next,
+    updatedAt: serverTimestamp(),
+  });
+  return next;
 }
 
-/** Generate a URL-safe slug from a title */
 export function slugify(title: string): string {
   return title
     .toLowerCase()
