@@ -8,9 +8,8 @@ import {
   addDoc,
   updateDoc,
   deleteDoc,
-  query,
   where,
-  orderBy,
+  query,
   serverTimestamp,
   Timestamp,
 } from "firebase/firestore";
@@ -57,21 +56,21 @@ function fromDoc(id: string, data: Record<string, unknown>): BlogPost {
 }
 
 export async function getAllPosts(): Promise<BlogPost[]> {
-  const snap = await getDocs(
-    query(collection(db, COL), orderBy("createdAt", "desc"))
-  );
-  return snap.docs.map((d) => fromDoc(d.id, d.data() as Record<string, unknown>));
+  const snap = await getDocs(collection(db, COL));
+  const posts = snap.docs.map((d) => fromDoc(d.id, d.data() as Record<string, unknown>));
+  return posts.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
 }
 
 export async function getPublishedPosts(): Promise<BlogPost[]> {
   const snap = await getDocs(
     query(
       collection(db, COL),
-      where("published", "==", true),
-      orderBy("createdAt", "desc")
+      where("published", "==", true)
     )
   );
-  return snap.docs.map((d) => fromDoc(d.id, d.data() as Record<string, unknown>));
+  const posts = snap.docs.map((d) => fromDoc(d.id, d.data() as Record<string, unknown>));
+  // Sort in JS — avoids needing a Firestore composite index
+  return posts.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
 }
 
 export async function getPostById(id: string): Promise<BlogPost | null> {
