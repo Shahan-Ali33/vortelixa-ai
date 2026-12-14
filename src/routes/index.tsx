@@ -133,6 +133,7 @@ const NAV = [
   { href: "#services", label: "Services" },
   { href: "#pricing", label: "Pricing" },
   { href: "#portfolio", label: "Portfolio" },
+  { href: "#team", label: "Team" },
   { href: "#process", label: "Process" },
   { href: "#blog", label: "Blog" },
   { href: "#contact", label: "Contact" },
@@ -555,6 +556,272 @@ function Portfolio() {
               </motion.div>
             ))}
           </AnimatePresence>
+        </div>
+      </div>
+    </Section>
+  );
+}
+
+/* ---------- Team ---------- */
+
+const TEAM_MEMBERS = [
+  {
+    id: 1,
+    name: "Syed Shayan Ali",
+    designation: "Founder | Technology Leadership | Full Stack AI Engineer",
+    headline: "Artificial Intelligence & Autonomous AI Systems | Technology Entrepreneur",
+    description:
+      "Focused on building intelligent software solutions that solve real-world problems. Leading technological innovation, AI-driven product development, autonomous systems, and full-stack engineering with a multinational vision.",
+    linkedin: "https://www.linkedin.com/in/syed-shayan-ali-12b069373",
+    email: "shayansyedali87@gmail.com",
+    photo: "/team/shayan.jpg",
+    accent: "from-[#4F7FFF] via-[#7B61FF] to-[#2952CC]",
+    glow: "rgba(79,127,255,0.45)",
+    tag: "FOUNDER",
+    objectPosition: "center 65%",
+  },
+  {
+    id: 4,
+    name: "Sajjal Mughal",
+    designation: "Founder | Marketing Lead | Digital Growth Strategist",
+    headline: "Passionate about helping businesses grow through strategic online marketing, digital advertising, and innovative brand-building strategies.",
+    description:
+      "Focused on developing impactful marketing campaigns, strengthening brand presence, optimizing search visibility, and building meaningful customer relationships. Experienced in social media marketing, SEO, Facebook advertising, campaign management, and digital marketing innovations.",
+    linkedin: "https://www.linkedin.com/in/sajjal-mughal/",
+    email: "Sajjalmughalofficial@gmail.com",
+    photo: "/team/sajjal.jpg",
+    accent: "from-[#2952CC] via-[#4F7FFF] to-[#7B61FF]",
+    glow: "rgba(79,127,255,0.45)",
+    tag: "FOUNDER",
+    objectPosition: "center 20%",
+  },
+  {
+    id: 2,
+    name: "Masooma Batool",
+    designation: "Local SEO Content Writer & Technical SEO Expert",
+    headline: "Helping Small Businesses Get Found Online With Clear, Search-Friendly Content.",
+    description:
+      "Specializing in local SEO, technical SEO, search-friendly content development, content optimization, and strategies that help businesses improve their online visibility and reach their target audiences.",
+    linkedin: "https://www.linkedin.com/in/masooma-batool-438349361/",
+    email: "batool924009@gmail.com",
+    photo: "/team/masooma.jpg",
+    accent: "from-[#7B61FF] via-[#4F7FFF] to-[#00C6FF]",
+    glow: "rgba(123,97,255,0.45)",
+    tag: "SEO & CONTENT",
+    objectPosition: "center 15%",
+  },
+  {
+    id: 3,
+    name: "Urooba Maryam Qureshi",
+    designation: "Social Media Creative & Content Specialist",
+    headline: "Creative Content | Social Media Management | AI-Assisted Video Editing | Digital Growth",
+    description:
+      "Social media post designing through Canva and AI tools. Creative designs using existing themes and original concepts. Content optimization, SEO, engaging captions, lead generation, video editing, and exploring AI agents for creative content production.",
+    linkedin: "https://www.linkedin.com/in/urooba-maryam-qureshi-ba365a409/",
+    email: "umqureshi.official112@gmail.com",
+    photo: "/team/urooba.jpg",
+    accent: "from-[#00C6FF] via-[#7B61FF] to-[#4F7FFF]",
+    glow: "rgba(0,198,255,0.4)",
+    tag: "CREATIVE & MEDIA",
+    objectPosition: "center 8%",
+  },
+];
+
+function TeamMemberCard({
+  member,
+  index,
+}: {
+  member: (typeof TEAM_MEMBERS)[number];
+  index: number;
+}) {
+  const [imgErr, setImgErr] = useState(false);
+
+  return (
+    <Reveal delay={index * 0.12}>
+      <div className="group relative rounded-3xl overflow-hidden" style={{ contain: "layout style" }}>
+        {/* animated gradient border shell */}
+        <div
+          className="absolute inset-0 rounded-3xl opacity-70 group-hover:opacity-100 transition-opacity duration-700"
+          style={{
+            padding: "1.5px",
+            background: `conic-gradient(from var(--border-angle, 0deg), #4F7FFF, #7B61FF, #00C6FF, #2952CC, #4F7FFF)`,
+            animation: "border-spin 4s linear infinite",
+            WebkitMask:
+              "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+            WebkitMaskComposite: "xor",
+            maskComposite: "exclude",
+          }}
+        />
+
+        {/* card body */}
+        <div className="relative rounded-3xl glass overflow-hidden">
+          {/* background glow */}
+          <div
+            className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"
+            style={{
+              background: `radial-gradient(ellipse 60% 60% at 80% 50%, ${member.glow}, transparent)`,
+            }}
+          />
+          <div className="absolute inset-0 opacity-20 pointer-events-none" style={{
+            background: `radial-gradient(ellipse 40% 50% at 20% 50%, ${member.glow}, transparent)`,
+          }} />
+
+          <div className="relative flex flex-col lg:flex-row items-center lg:items-stretch gap-0">
+            {/* ── LEFT: text content ── */}
+            <div className="flex-1 p-8 sm:p-10 flex flex-col justify-center order-2 lg:order-1">
+              {/* tag */}
+              <div className="inline-flex w-fit items-center gap-2 mb-5">
+                <span
+                  className={`text-[10px] tracking-[0.25em] font-bold uppercase px-3 py-1 rounded-full bg-gradient-to-r ${member.accent} text-white`}
+                >
+                  {member.tag}
+                </span>
+              </div>
+
+              {/* name */}
+              <h3 className="text-2xl sm:text-3xl font-semibold leading-tight">
+                {member.name}
+              </h3>
+
+              {/* designation */}
+              <p className="mt-2 text-sm font-medium text-[#7FA8FF]">
+                {member.designation}
+              </p>
+
+              {/* divider */}
+              <div className={`mt-4 h-px w-16 bg-gradient-to-r ${member.accent}`} />
+
+              {/* headline */}
+              <p className="mt-4 text-white/80 text-sm leading-relaxed italic">
+                "{member.headline}"
+              </p>
+
+              {/* description */}
+              <p className="mt-4 text-white/60 text-sm leading-relaxed">
+                {member.description}
+              </p>
+
+              {/* contact links */}
+              <div className="mt-6 flex items-center gap-3">
+                <a
+                  href={member.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${member.name} on LinkedIn`}
+                  className="group/btn flex items-center gap-2 px-4 py-2.5 rounded-xl glass hover:bg-white/10 transition text-sm font-medium"
+                >
+                  <Linkedin className="h-4 w-4 text-[#7FA8FF] group-hover/btn:text-white transition" />
+                  <span className="text-white/70 group-hover/btn:text-white transition">LinkedIn</span>
+                </a>
+                <a
+                  href={`mailto:${member.email}`}
+                  aria-label={`Email ${member.name}`}
+                  className="group/btn flex items-center gap-2 px-4 py-2.5 rounded-xl glass hover:bg-white/10 transition text-sm font-medium"
+                >
+                  <Mail className="h-4 w-4 text-[#7FA8FF] group-hover/btn:text-white transition" />
+                  <span className="text-white/70 group-hover/btn:text-white transition hidden sm:inline">
+                    {member.email}
+                  </span>
+                  <span className="text-white/70 group-hover/btn:text-white transition sm:hidden">
+                    Email
+                  </span>
+                </a>
+              </div>
+            </div>
+
+            {/* ── RIGHT: photo ── */}
+            <div className="relative shrink-0 w-full lg:w-72 xl:w-80 flex items-center justify-center order-1 lg:order-2 pt-10 pb-6 lg:py-10 px-8 lg:px-6">
+              {/* ambient glow behind photo */}
+              <div
+                className="absolute inset-0 opacity-50 pointer-events-none"
+                style={{
+                  background: `radial-gradient(ellipse 70% 70% at 50% 50%, ${member.glow}, transparent)`,
+                }}
+              />
+
+              {/* portrait wrapper */}
+              <div className="relative group/photo">
+                {/* spinning gradient ring */}
+                <div
+                  className="absolute -inset-[3px] rounded-full opacity-80 group-hover/photo:opacity-100 transition-opacity duration-500"
+                  style={{
+                    background: `conic-gradient(from 0deg, #4F7FFF, #7B61FF, #00C6FF, #2952CC, #4F7FFF)`,
+                    animation: "border-spin 3s linear infinite",
+                  }}
+                />
+                {/* soft glow ring */}
+                <div
+                  className="absolute -inset-2 rounded-full blur-xl opacity-50 group-hover/photo:opacity-80 transition-opacity duration-500"
+                  style={{
+                    background: `conic-gradient(from 0deg, #4F7FFF, #7B61FF, #00C6FF, #2952CC, #4F7FFF)`,
+                    animation: "border-spin 3s linear infinite",
+                  }}
+                />
+
+                {/* photo itself */}
+                <div className="relative h-52 w-52 sm:h-64 sm:w-64 rounded-full overflow-hidden group-hover/photo:scale-[1.03] transition-transform duration-500 ease-out">
+                  {!imgErr ? (
+                    <img
+                      src={member.photo}
+                      alt={`${member.name} — ${member.designation}`}
+                      className="h-full w-full object-cover"
+                      style={{ objectPosition: member.objectPosition }}
+                      onError={() => setImgErr(true)}
+                      loading="lazy"
+                    />
+                  ) : (
+                    /* styled placeholder when photo not yet uploaded */
+                    <div
+                      className={`h-full w-full bg-gradient-to-br ${member.accent} flex flex-col items-center justify-center gap-2`}
+                    >
+                      <Users className="h-14 w-14 text-white/70" />
+                      <span className="text-xs text-white/60 text-center px-3 leading-tight">
+                        {member.name.split(" ")[0]}
+                      </span>
+                    </div>
+                  )}
+                  {/* inner vignette */}
+                  <div className="absolute inset-0 rounded-full shadow-[inset_0_0_30px_rgba(0,0,0,0.5)]" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </Reveal>
+  );
+}
+
+function Team() {
+  return (
+    <Section id="team" className="relative">
+      {/* subtle background grid */}
+      <div className="absolute inset-0 grid-bg opacity-20 pointer-events-none" />
+
+      {/* large ambient orbs */}
+      <div className="absolute top-0 left-1/4 h-96 w-96 rounded-full bg-[#4F7FFF]/10 blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-0 right-1/4 h-96 w-96 rounded-full bg-[#7B61FF]/10 blur-[120px] pointer-events-none" />
+
+      <div className="relative mx-auto max-w-5xl px-6">
+        {/* heading */}
+        <Reveal>
+          <div className="text-center max-w-3xl mx-auto">
+            <div className="text-xs tracking-[0.3em] text-[#4F7FFF] uppercase">The Team</div>
+            <h2 className="mt-4 text-4xl sm:text-5xl font-semibold leading-tight">
+              Meet the minds behind{" "}
+              <span className="text-gradient">Vortelixa AI</span>
+            </h2>
+            <p className="mt-5 text-white/60 max-w-xl mx-auto leading-relaxed">
+              Driven by innovation. Powered by intelligence. Building technology for tomorrow.
+            </p>
+          </div>
+        </Reveal>
+
+        {/* member cards */}
+        <div className="mt-16 flex flex-col gap-8">
+          {TEAM_MEMBERS.map((member, i) => (
+            <TeamMemberCard key={member.id} member={member} index={i} />
+          ))}
         </div>
       </div>
     </Section>
@@ -1182,6 +1449,7 @@ export function VortelixaLanding() {
         <Services />
         <Pricing />
         <Portfolio />
+        <Team />
         <Process />
         <Testimonials />
         <BlogSection />
