@@ -578,7 +578,7 @@ const TEAM_MEMBERS = [
     accent: "from-[#4F7FFF] via-[#7B61FF] to-[#2952CC]",
     glow: "rgba(79,127,255,0.45)",
     tag: "FOUNDER",
-    objectPosition: "center 65%",
+    objectPosition: "center 15%",
   },
   {
     id: 4,
